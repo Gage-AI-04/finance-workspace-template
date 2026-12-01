@@ -12,19 +12,29 @@ person knows every command and how the workspace is used, before they claim a se
 | Git not installed | They run `winget install --id Git.Git -e --source winget` in PowerShell, close and reopen it, then start Claude again. Mac: `xcode-select --install`. |
 | Not inside the workspace | They opened the wrong folder. Desktop app (Option A): start a new session, **Choose a folder to work in**, double-click `finance-workspace`, click `project` once, **Select Folder**. PowerShell (Option B): `cd` into `finance-workspace`, run `.\project\start.ps1`. |
 | No GitHub connection, CFO | See "CFO: create the hub" below. |
-| No GitHub connection, teammate | They need the CFO's GitHub address and `git clone <address>`; then start from the new folder. |
+| No GitHub connection, teammate | They need the CFO's GitHub address and an accepted invite, then `git clone <address>`, and start from the new folder. |
+| Connected to the template (`finance-workspace-template`), not the team's private repo | Wrong place: changes would go to the template. CFO: follow "CFO: create the hub". Anyone else: "Point a copy at the right repo" with the CFO's address, or clone the team's copy fresh. |
+| Connected, but the repo is public | Tell them the team's copy must be private: GitHub → repository **Settings** → scroll to **Danger Zone** → **Change visibility** → **Private**. |
 | Behind GitHub | Run `git pull --rebase`. Normally the start-of-session hook does this; if it keeps failing, tell the CFO. |
 | No git name or email | Set them: `git config user.name "<Full Name>"`, `git config user.email "<email>"`. |
 | `start.ps1` blocked by Windows | They run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. |
 
 ## CFO: create the hub (once)
-1. Create an account at github.com, then a **new private repository** named `finance-workspace`, left empty.
-2. In PowerShell, in the workspace folder:
-   `git add -A`, then `git commit -m "Start from the finance workspace template"`, then
-   `git remote add origin https://github.com/<account>/finance-workspace.git`, then `git push -u origin main`.
-   The first push opens a browser to sign in to GitHub.
-3. On GitHub: repository → Settings → Collaborators → Add people, for each teammate.
-4. Send teammates the address `https://github.com/<account>/finance-workspace.git`.
+Full steps with screens are in README section 2. In short:
+1. Sign up at https://github.com/signup with her work email.
+2. Easiest: open https://github.com/Gage-AI-04/finance-workspace-template (if it is private, Aidan invites her first), click **Use this template** → **Create a new repository**, name it `finance-workspace`, choose **Private**, **Create repository**. Then download that new one: `git clone https://github.com/<username>/finance-workspace.git`, and open its `project` folder.
+3. Or, from a copy already on her computer: on GitHub **+** → **New repository**, name `finance-workspace`, **Private**, nothing else ticked. Then point the copy at it (below) and upload with `git add -A`, `git commit -m "Start the team workspace"`, `git push -u origin main`.
+4. Invite teammates: repository → **Settings → Collaborators → Add people** → their GitHub username or email. They must click **Accept invitation** in the email.
+5. Send teammates `https://github.com/<username>/finance-workspace.git`.
+6. The first download or upload opens a browser to sign in to GitHub and **Authorize**; that one-time step connects the computer.
+7. Optional: in the Claude app, **Settings → Connectors → GitHub → Connect**, so Claude can look at the repository page. The workspace does not need it.
+
+## Point a copy at the right repo
+For a copy that points at the template, at nothing, or at the wrong account. Run in the copy's top folder:
+- See where it points: `git remote -v`
+- Nothing there: `git remote add origin https://github.com/<username>/finance-workspace.git`
+- Another address: `git remote set-url origin https://github.com/<username>/finance-workspace.git`
+- Upload only if the new repo is empty: `git push -u origin main`. If it was made with the template button, do not push; clone the new one and work there instead.
 
 ## Two ways to start Claude (both fine; pick one)
 | | Option A: Claude desktop app | Option B: PowerShell |

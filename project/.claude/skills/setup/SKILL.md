@@ -18,7 +18,7 @@ Explain: "I'm checking your computer has what the workspace needs." Then run, an
 | --- | --- | --- |
 | Git installed | `git --version` | a version number |
 | Inside the workspace | `git rev-parse --show-toplevel` | a folder holding `orchestrator/` and `project/` |
-| Connected to the team's GitHub | `git remote get-url origin` | a `github.com` address |
+| Connected to the team's GitHub | `git remote get-url origin` | a `github.com` address for the team's private `finance-workspace`, not the `finance-workspace-template` |
 | Up to date | `git status -sb` | `## main...origin/main`, no "behind" |
 | Git knows who they are | `git config user.name` and `git config user.email` | their name and email |
 | Seat claimed | their name appears as `owner` in a `agents/*/CLAUDE.md` | yes or no |
