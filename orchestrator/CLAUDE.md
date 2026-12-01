@@ -193,3 +193,46 @@ the new agent file, then set it `active` and record it in `decisions.md`. An age
 ## Never
 Invent data. Report a state higher than the evidence. Pay, approve, submit or send anything outside the team. Put a
 password, account number or personal data in any uploaded file. Force-push, reset or delete anyone's work.
+
+<!-- file-tree:start -->
+## Workspace file tree
+
+**This file:** `orchestrator/CLAUDE.md`. Open seats are renamed to their person's name when claimed (`seat-2` → `dana`).
+
+```
+finance-workspace/
+├── CLAUDE.md                     ✅ loaded by both sessions (shared rules)
+├── README.md                     full guide: setup, GitHub, file structure, every question
+├── .claude/settings.json
+├── .gitignore  .gitattributes
+├── private/
+├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+├── .githooks/                    pre-commit · pre-push
+│
+├── orchestrator/                 🟦 CFO opens to plan
+│   ├── CLAUDE.md                 ✅ only in the orchestrator session
+│   ├── start.ps1
+│   ├── .claude/                  settings.json · agents/qa.md · skills/create-team/
+│   ├── board.md  asks.md  access.md  decisions.md  notices.md
+│   ├── resources/  plans/  prompts/  reports/
+│   ├── qa/                       README.md · defects.md · minor-backlog.md
+│   └── templates/                round-brief.md · qa-brief.md · resource-sheet.md
+│
+└── project/                      🟩 (start here) everyone opens daily; open this first after downloading
+    ├── CLAUDE.md                 ✅ only in project sessions
+    ├── start.ps1
+    ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
+    │                             refine-context, setup-chrome, add-env, share-file)
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── agents/
+    │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
+    │   ├── seat-2/               same
+    │   └── seat-3/               same
+    └── shared/                   README.md (index) + files added with /share-file
+
+* .env.local is created on each person's computer the first time Claude starts; never uploaded.
+```
+
+When the workspace's structure changes, update this tree in **every** `CLAUDE.md` (between the `file-tree` markers)
+and the trees in `README.md`, so they all match.
+<!-- file-tree:end -->

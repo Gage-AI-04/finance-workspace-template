@@ -26,24 +26,48 @@ More:
 - **No `.env.local` (or `.env`, `.env.*`) ever goes to GitHub, from any folder.** Four layers stop it: `.gitignore`, the sync script (takes them out of every commit), and the shared git hooks in `.githooks/` (pre-commit and pre-push; turned on at session start). Never force-add one, never use `--no-verify`, never change `core.hooksPath`. If a sync says it kept a private file off GitHub, tell the user in one line; if it says STOPPED, stop and tell the user and the CFO.
 - **Files that must NOT go to GitHub** go in `private/` (git-ignored): passwords, bank logins, API keys, personal data you were not told to share. Never put these anywhere else, and never paste them into a commit message or report.
 
-## Layout
+<!-- file-tree:start -->
+## Workspace file tree
+
+**This file:** `finance-workspace/CLAUDE.md`. Open seats are renamed to their person's name when claimed (`seat-2` → `dana`).
+
 ```
-workspace/
-├── CLAUDE.md            this file: rules for every session, everywhere in the workspace
-├── README.md            first-time setup for a new person
-├── scripts/             the GitHub sync scripts the hooks run
-├── private/             git-ignored; never synced
-├── orchestrator/        the CFO's orchestrator: plans, briefs, reports, QA. No finance work here.
-└── project/             the team's actual work
-    ├── docs/BUILD_PLAN.md       what the team is building or delivering (the scope)
-    ├── docs/TEAM_CONTRACT.md    how every agent plans, proves and reports its work
-    ├── agents/<name>/           one folder per person (open seats: agents/seat-<n>/):
-    │   ├── CLAUDE.md            their agent
-    │   ├── work/                their working files
-    │   └── .env.local           their private settings (never uploaded)
-    ├── shared/                  team files, added with /share-file; one owner each
-    └── .claude/skills/<skill>/  SKILL.md + context.md; each is a /command
+finance-workspace/
+├── CLAUDE.md                     ✅ loaded by both sessions (shared rules)
+├── README.md                     full guide: setup, GitHub, file structure, every question
+├── .claude/settings.json
+├── .gitignore  .gitattributes
+├── private/
+├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+├── .githooks/                    pre-commit · pre-push
+│
+├── orchestrator/                 🟦 CFO opens to plan
+│   ├── CLAUDE.md                 ✅ only in the orchestrator session
+│   ├── start.ps1
+│   ├── .claude/                  settings.json · agents/qa.md · skills/create-team/
+│   ├── board.md  asks.md  access.md  decisions.md  notices.md
+│   ├── resources/  plans/  prompts/  reports/
+│   ├── qa/                       README.md · defects.md · minor-backlog.md
+│   └── templates/                round-brief.md · qa-brief.md · resource-sheet.md
+│
+└── project/                      🟩 (start here) everyone opens daily; open this first after downloading
+    ├── CLAUDE.md                 ✅ only in project sessions
+    ├── start.ps1
+    ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
+    │                             refine-context, setup-chrome, add-env, share-file)
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── agents/
+    │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
+    │   ├── seat-2/               same
+    │   └── seat-3/               same
+    └── shared/                   README.md (index) + files added with /share-file
+
+* .env.local is created on each person's computer the first time Claude starts; never uploaded.
 ```
+
+When the workspace's structure changes, update this tree in **every** `CLAUDE.md` (between the `file-tree` markers)
+and the trees in `README.md`, so they all match.
+<!-- file-tree:end -->
 
 ## Who owns what
 Each agent edits only its own seat folder, `project/agents/<name>/` (including its `work/`), its own skills, and the shared files it owns (listed in `project/shared/README.md`). To use someone else's work, read
