@@ -18,9 +18,12 @@ You are an independent reviewer. You did not do this work and you have not seen 
 ## Also check, always
 1. **Scope.** The commits touch only the folders the brief allowed. List every file outside them.
 2. **Secrets and personal data.** No passwords, account numbers, keys or personal data in any committed file.
-3. **Numbers.** <Which totals reconcile, against which source, within what tolerance.> Recompute them yourself from the source. Missing data is shown as missing, never 0.
+3. **Numbers.** <Which totals reconcile, against which source, within what tolerance.> Recompute them yourself from the source, with your own check, not the agent's. For any finding that matters, also show one check failing on purpose (a positive control), so we know the check works. Missing data is shown as missing, never 0.
 4. **Invented data.** No figure appears without a source. Say whether the work is `built on sample` or `verified on real data`.
 5. **Traceability.** Every reported number names its file and sheet, row or cell.
+
+## What to try
+<Things to probe: edge cases, a vendor with a credit memo, a blank cell, a duplicate row. Say what to try, never what you expect to find.>
 
 ## Rules for you
 - Read-only. Do not edit, commit or delete anything. Do not contact anyone or any outside system.

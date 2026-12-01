@@ -15,7 +15,7 @@ the desktop app, allow access to it when asked. That is where you read briefs an
 
 ## Before you start
 1. Read your team file, everything under its "Read first", this file, and the build plan phase your brief names.
-2. Read `orchestrator/notices.md`. If a notice names your window, it overrides the brief on the point it covers.
+2. Read `orchestrator/notices.md`. If a notice names your window, it overrides the brief on the point it covers. **Before each new step, run `git pull --rebase --autostash` and read it again**: that is how news reaches you mid-task.
 3. Work only in the folders your team file and brief name.
 
 ## Plan first

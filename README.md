@@ -294,7 +294,8 @@ finance-workspace/                          the whole workspace. Don't open this
 │   ├── reports/README.md                   → where each person's Claude writes back when a task is done
 │   ├── qa/
 │   │   ├── README.md                       → the checker's verdict on each task
-│   │   └── defects.md                      mistakes that happened, and what was changed so they don't repeat
+│   │   ├── defects.md                      mistakes that happened, and what was changed so they don't repeat
+│   │   └── minor-backlog.md                small issues found in checks, carried into the next round
 │   ├── templates/
 │   │   ├── round-brief.md                  the form for a task brief
 │   │   ├── qa-brief.md                     the form for a check
