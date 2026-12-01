@@ -1,0 +1,26 @@
+# Never synced to GitHub
+private/*
+!private/README.md
+# Every .env.local, in any folder, is private to its computer. Also blocked by .githooks/pre-commit
+# and scripts/sync-to-github.sh, in case this file is ever changed.
+.env.local
+**/.env.local
+*.env.local
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# QA evidence can hold raw financial exports
+orchestrator/qa/**/evidence/
+
+# Office lock and temp files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db

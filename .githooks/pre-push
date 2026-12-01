@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Last line of defence: refuses to push if any commit not yet on GitHub adds or changes a private settings file,
+# even one committed with --no-verify.
+root="$(git rev-parse --show-toplevel)"
+blocked=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  found="$(git log --name-only --diff-filter=ACMR --format= "$local_sha" --not --remotes | bash "$root/scripts/env-guard.sh")"
+  blocked="$blocked$found"
+done
+if [ -n "$blocked" ]; then
+  echo "BLOCKED: these commits contain private settings files and must not go to GitHub:" >&2
+  echo "$blocked" | sort -u | sed 's/^/  /' >&2
+  echo "Tell the CFO. The commits must be rewritten without these files before pushing." >&2
+  exit 1
+fi
+exit 0
