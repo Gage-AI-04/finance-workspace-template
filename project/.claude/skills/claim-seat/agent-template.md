@@ -28,7 +28,9 @@ Only `private/` is never pushed. Full rules: the workspace `CLAUDE.md`.
 <What it delivers and for whom, in two sentences. Which build plan phases it serves, if any.>
 
 ## My company
-Read `project/docs/COMPANY.md` at the start of every session: what the company is, what it does, its entities,
+These are this person's `/claim-seat` interview answers, kept here so they carry over to every session. When they
+tell you something new and lasting about their job, add it here (ask first). Company-wide facts are in
+`project/docs/COMPANY.md`; read it at the start of every session: what the company is, what it does, its entities,
 calendar, systems, team, policies and terms. What matters most for this role:
 - <The two to five company facts this person's work depends on: for example the fiscal year and close deadline, the approval limit that applies to them, the entity they work on, the system they live in.>
 

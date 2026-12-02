@@ -45,7 +45,7 @@ Run Part D in `context.md`.
    description: <the description from their CLAUDE.md>
    model: opus
    ---
-   You are the <name> agent. Read agents/<name>/CLAUDE.md and docs/TEAM_CONTRACT.md in the project folder, then do the task you were given.
+   You are the <name> agent. Read agents/<name>/CLAUDE.md (who you are and your role), docs/COMPANY.md (the company) and docs/TEAM_CONTRACT.md in the project folder, then do the task you were given.
    ```
 5. In `CLAUDE.md` (project), change the seat's row in the Teams table to their name, role, folders and status `claimed`.
 6. Show them their `CLAUDE.md`. Read back in a few lines what the agent now knows: the company, their role, their resources. Ask what is wrong or missing. Fix it.

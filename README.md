@@ -452,6 +452,25 @@ teammate's file, it refused and asked first.
 Claude will do it. If two people change the same file at the same moment, the upload stops and asks which version
 to keep. That's why the rule is: only change your own things.
 
+### "Where do my interview answers go? Will Claude remember them?"
+
+Yes. Claude doesn't remember past chats, so everything it should know is saved in files it reads at the start of
+every session:
+
+| Your answers about… | Saved in | Read |
+| --- | --- | --- |
+| **The company** (first person only) | `project/docs/COMPANY.md`, the company profile, one copy shared by everyone | Every session, by every agent and by the CFO's planner |
+| **Your role**, authority, deadlines, systems, resources, how you like answers | Your agent file, `project/agents/<you>/CLAUDE.md`, in "My company", "My role", "What I help with", "Resources" and the other sections | Every one of your sessions (the receptionist loads it), and whenever a teammate borrows your agent |
+| **Documents** you shared | `project/docs/reference/` (company-wide) or `project/agents/<you>/work/reference/` (yours) | Whenever a task needs them; each is listed in the profile or your agent file |
+
+**Why the company answers aren't copied into everyone's file:** one shared profile means one place to fix a mistake.
+Three copies would drift apart. Your agent file keeps a short "what matters for my role" list and points to the
+full profile.
+
+**Learning more later:** when you tell Claude something new and lasting ("our AP cut-off is working day 2"), it
+saves it to the right file, asking first: your agent file if it's about your job, or the profile's "To confirm" list
+if it's about the company. The top `CLAUDE.md` has a map of where each kind of information lives.
+
 ### "Why does my work folder live inside my seat?"
 
 So everything about one person is in one place: their agent, their files and their private settings.

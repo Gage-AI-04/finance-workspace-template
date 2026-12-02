@@ -70,6 +70,26 @@ When the workspace's structure changes, update this tree in **every** `CLAUDE.md
 and the trees in `README.md`, so they all match.
 <!-- file-tree:end -->
 
+## Where the team's knowledge lives (Claude's memory)
+Claude does not remember past chats. Everything it should know next time lives in these files. Read the ones you
+need; when you learn something that will still matter next week, write it to the right one (asking first if the
+file belongs to someone else), never just leave it in the chat.
+
+| What | File | Who keeps it up to date |
+| --- | --- | --- |
+| The company: what it is and does, entities, fiscal calendar, systems, team, policies, words we use | `project/docs/COMPANY.md` (filled by the first `/claim-seat`) | The CFO; others add to its "To confirm" |
+| One person: their role, authority, deadlines, systems, resources, how they like answers (their `/claim-seat` interview answers) | `project/agents/<name>/CLAUDE.md` | That person's agent |
+| Company-wide documents (chart of accounts, policies, close checklist) | `project/docs/reference/`, listed in `COMPANY.md` | The CFO |
+| A person's own reference documents and examples | `project/agents/<name>/work/reference/`, listed in their `CLAUDE.md` | That person's agent |
+| The facts a skill depends on, and lessons from its mistakes | `.claude/skills/<skill>/context.md` | The skill's owner, via `/refine-context` |
+| What the team is delivering | `project/docs/BUILD_PLAN.md` | The CFO |
+| Decisions, approvals, open asks, task status | `orchestrator/decisions.md`, `asks.md`, `board.md` | The orchestrator |
+| Private settings (IDs, logins) | `project/agents/<name>/.env.local` (never uploaded) | That person, via `/add-env` |
+
+Examples: a person says "the AP cut-off is working day 2": that goes in their `CLAUDE.md` if it's about their job,
+or under "To confirm" in `COMPANY.md` if it's about the company. A skill gets a number wrong: the fix goes in its
+`context.md` with `/refine-context`.
+
 ## Who owns what
 Each agent edits only its own seat folder, `project/agents/<name>/` (including its `work/`), its own skills, and the shared files it owns (listed in `project/shared/README.md`). To use someone else's work, read
 it; to change it, ask its owner. This is what keeps automatic syncing from colliding.

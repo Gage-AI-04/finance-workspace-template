@@ -40,7 +40,7 @@ Read every `project/agents/*/CLAUDE.md`. No folder or shared file may have two o
   description: <same description as the team file>
   model: opus
   ---
-  You are the <team> agent. Read agents/<team>/CLAUDE.md and docs/TEAM_CONTRACT.md in the project folder, then do the task you were given.
+  You are the <team> agent. Read agents/<team>/CLAUDE.md (who you are and your role), docs/COMPANY.md (the company) and docs/TEAM_CONTRACT.md in the project folder, then do the task you were given.
   ```
 - `project/agents/<team>/work/README.md`: one line saying this is the agent's working folder, and `project/agents/<team>/.env.example`.
 
