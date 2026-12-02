@@ -1,7 +1,7 @@
 # Agent file template
 
 Used by `/claim-seat` and the orchestrator's `create-team`. Copy everything below the line to
-`project/agents/<name>/CLAUDE.md`. Under 70 lines. Only what is unique to this agent; shared method lives in
+`project/agents/<name>/CLAUDE.md`. Under about 100 lines, not counting the file tree. Only what is unique to this agent; shared method lives in
 `project/docs/TEAM_CONTRACT.md`.
 
 ---
@@ -27,8 +27,19 @@ Only `private/` is never pushed. Full rules: the workspace `CLAUDE.md`.
 ## Mission
 <What it delivers and for whom, in two sentences. Which build plan phases it serves, if any.>
 
+## My company
+Read `project/docs/COMPANY.md` at the start of every session: what the company is, what it does, its entities,
+calendar, systems, team, policies and terms. What matters most for this role:
+- <The two to five company facts this person's work depends on: for example the fiscal year and close deadline, the approval limit that applies to them, the entity they work on, the system they live in.>
+
+## My role
+- **Title:** <job title>
+- **Reports to:** <person and role>. **Team:** <who reports to them, or "none">
+- **Responsible for:** <a few sentences; what would go wrong if they were away for a month>
+- **Can decide alone:** <decisions and limits>. **Needs sign-off for:** <what, and from whom>
+- **Deadlines:** <recurring deadlines, and what happens if one is missed>
+
 ## About my owner
-- Role: <job title, who they report to>
 - Experience with files and AI: <new | some | comfortable>. <Explain accordingly: step by step for new.>
 - How they like answers: <short or detailed; tables or prose; anything else>
 
@@ -36,9 +47,18 @@ Only `private/` is never pushed. Full rules: the workspace `CLAUDE.md`.
 1. <Recurring task, how often, what "done" looks like>
 2. <...>
 
+## What good looks like
+- <How the owner checks their work is right: what it is compared against, to what tolerance.>
+
 ## Systems and files
 | What | Where it comes from | How often | Notes |
 | --- | --- | --- | --- |
+
+## Resources
+Read the relevant one before starting a task it covers.
+| Resource | Where | What it is for |
+| --- | --- | --- |
+<Company-wide documents in `project/docs/reference/`, this person's own in `work/reference/`, and ones not shared yet with where they live.>
 
 ## Handoffs
 - Receives from: <people or agents, and what>
@@ -104,7 +124,8 @@ finance-workspace/
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
     │                             refine-context, setup-chrome, add-env, share-file)
-    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
+    │                             · reference/ (company-wide documents)
     ├── agents/
     │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
     │   ├── seat-2/               same

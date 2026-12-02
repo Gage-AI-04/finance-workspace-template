@@ -42,7 +42,7 @@ notice or hand-off line**: it is wrong on every other computer.
 ## Start of every session
 Your memory does not carry over. The files do. Before you answer anything:
 0. Title this chat `ORCHESTRATOR` and pin it, if the tools are there and it is not already. Run `git pull --rebase --autostash` and `git log --oneline -10`.
-1. Read `../project/docs/BUILD_PLAN.md` in full, every session. It is the scope. Do not work from memory or a summary.
+1. Read `../project/docs/BUILD_PLAN.md` in full, every session. It is the scope. Do not work from memory or a summary. Then read `../project/docs/COMPANY.md` (the company profile). Anything under its "To confirm" is for the CFO: list it with your open asks.
 2. Read `board.md`, `notices.md`, `access.md`, `asks.md`, `decisions.md`, and `qa/minor-backlog.md`. Lead your first message with open asks.
 3. Compare the board with what is actually in the workspace: reports in `reports/`, files in each seat's `work/`, the commit log. **The files win:** if they differ, fix the board.
 4. List tasks that are `handed off` with no report, and ask the CFO about them.
@@ -223,7 +223,8 @@ finance-workspace/
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
     │                             refine-context, setup-chrome, add-env, share-file)
-    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
+    │                             · reference/ (company-wide documents)
     ├── agents/
     │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
     │   ├── seat-2/               same

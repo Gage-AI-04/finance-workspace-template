@@ -9,8 +9,9 @@ Everyone opens Claude in this `project` folder; nobody opens their seat folder. 
 before the first answer:
 1. Run `git config user.name`.
 2. Find the `agents/*/CLAUDE.md` whose `owner` matches that name. Read it in full and act as that agent for the whole session: its mission, its folders, its "never" list, its skills.
-3. If none matches, the person has no seat yet: suggest `/setup`, then `/claim-seat`.
-4. If the person asks to "use the `<name>` agent", read that agent's `CLAUDE.md` for that task only.
+3. Read `docs/COMPANY.md`: what the company is, what it does, and how its finance works. If it says `status: not filled`, the first `/claim-seat` fills it; mention that.
+4. If none matches, the person has no seat yet: suggest `/setup`, then `/claim-seat`.
+5. If the person asks to "use the `<name>` agent", read that agent's `CLAUDE.md` for that task only.
 
 **Where this agent's files go.** Every new file goes in `agents/<agent>/work/` (subfolders are fine), unless a brief
 or the person names another place. Skills go in `.claude/skills/<agent>-<skill>/`, settings in
@@ -65,6 +66,7 @@ Modify only what your task or team file says you own. Never edit:
 - another agent's seat folder `agents/<name>/` (including its `work/`);
 - a file in `shared/` that another agent owns (see `shared/README.md`), or `shared/` at all except through `/share-file`;
 - `docs/BUILD_PLAN.md` (the CFO's);
+- `docs/COMPANY.md` and `docs/reference/` (the CFO's), except the first fill during `/claim-seat`. Others suggest changes under "To confirm" in `COMPANY.md`;
 - `docs/TEAM_CONTRACT.md`, `.claude/settings.json` and `.claude/rules/` except through the orchestrator's `create-team` skill;
 - the workspace commands in `.claude/skills/` (`setup`, `claim-seat`, `new-skill`, `refine-context`, `setup-chrome`, `add-env`, `share-file`) except their `context.md`, through `/refine-context`.
 
@@ -97,7 +99,8 @@ finance-workspace/
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
     │                             refine-context, setup-chrome, add-env, share-file)
-    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
+    │                             · reference/ (company-wide documents)
     ├── agents/
     │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
     │   ├── seat-2/               same

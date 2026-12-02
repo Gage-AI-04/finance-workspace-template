@@ -313,7 +313,12 @@ finance-workspace/                          the whole workspace. Don't open this
     ├── start.ps1                           opens it from PowerShell (Option B)
     ├── docs/
     │   ├── BUILD_PLAN.md                   what the team is delivering. The CFO writes it.
-    │   └── TEAM_CONTRACT.md                how every agent plans, proves and reports its work
+    │   ├── TEAM_CONTRACT.md                how every agent plans, proves and reports its work
+    │   ├── COMPANY.md                      ✅📄 the company profile: what the company is and does, entities,
+    │   │                                   fiscal calendar, systems, team, policies, words we use.
+    │   │                                   Filled by the first /claim-seat; every agent reads it every session.
+    │   └── reference/                      company-wide documents (chart of accounts, policies, org chart,
+    │       └── README.md                   close checklist). Never anything private.
     │
     ├── agents/                             one folder ("seat") per person: everything about them lives here
     │   ├── README.md
@@ -416,7 +421,7 @@ walked in:
 
 1. Each computer's Git (the tool that does the uploading) knows its person's name. `/setup` sets it on day one, for example "Dana Smith".
 2. At the start of every session, Claude checks that name.
-3. It finds the seat whose `owner` is "Dana Smith", reads that seat's `CLAUDE.md`, and works as Dana's agent for the whole session.
+3. It finds the seat whose `owner` is "Dana Smith", reads that seat's `CLAUDE.md`, and works as Dana's agent for the whole session. It also reads the company profile, `docs/COMPANY.md`, so it knows what the company is and how its finance works.
 4. If no seat matches, it suggests `/setup`, then `/claim-seat`.
 
 ```
@@ -601,6 +606,8 @@ private repo"** in section 2. `/setup` also warns you if your copy is still conn
 | I want to… | It goes in… | How |
 | --- | --- | --- |
 | Tell Claude something it should always know about me | `project/agents/<me>/CLAUDE.md` | Ask Claude to add it |
+| Tell every agent something about the company | `project/docs/COMPANY.md` | The CFO approves; others suggest it under "To confirm" |
+| Give every agent a company document (policy, chart of accounts) | `project/docs/reference/` | Ask Claude, after checking it has nothing private |
 | Save a file I'm working on | `project/agents/<me>/work/` | Claude does this by default |
 | Give the team a file | `project/shared/` | `/share-file` |
 | Save a task I repeat | `project/.claude/skills/<me>-<task>/` | `/new-skill` |
@@ -623,14 +630,21 @@ private repo"** in section 2. `/setup` also warns you if your copy is still conn
 
 Run `/setup` again any time something seems wrong.
 
-### `/claim-seat` (about 30 minutes)
+### `/claim-seat` (about 45 minutes the first time, 30 after)
 1. Asks your name and email, then takes an open seat (the CFO gets seat 1; everyone else gets the next free one).
-2. Asks nine questions, one at a time: your role, how comfortable you are with files and AI, a normal week, what takes the most time, the systems and files you use, who you work with, what Claude must never do, how you like answers, and two starter tasks.
-3. Writes your agent: renames `agents/seat-<n>` to `agents/<your-name>`, fills in its `CLAUDE.md` (your `work/` folder and private settings come with the seat), and puts you in the Teams table. **Each file goes to GitHub as it's saved.**
-4. **Claude Code asks permission** to save one file in the `.claude` folder (it lets teammates call your agent): choose **Yes**.
-5. Reads your agent's mission back to you and fixes anything wrong.
-6. Does your first starter task with you, if you have the files, and offers to save it as a skill.
-7. Shows you the other commands. Tell the CFO when you're done.
+2. **The company.** The first person to claim a seat (ideally the CFO) answers about 13 questions about the company: what it does and for whom, its size and locations, its legal entities, the fiscal year and close deadlines, the systems finance uses, the finance team, key policies and approval limits, outside partners (auditors, tax advisors), the words people use internally, and this year's priorities. That fills `project/docs/COMPANY.md`, the **company profile** every agent reads at the start of every session. Everyone after just reads a short summary and says what's wrong or missing for their part; suggested changes go to the CFO.
+3. **Your role.** About 13 questions, one at a time: your title, who you report to, what you're responsible for, a normal week/month/quarter, what takes the most time, what you can decide alone and what needs sign-off, what you produce and for whom, who sends you work, your systems and files, your deadlines, how you check your work is right, the easy mistakes in your job, and what Claude must never do.
+4. **Resources.** Which documents explain how things are done (chart of accounts, close checklist, policies), an example of your work done well, the reports you download, and anything the agent will need that you don't have yet. Documents you can share are copied in (company-wide ones to `docs/reference/`, yours to your `work/reference/`) after a check for private data.
+5. **How you like to work:** how comfortable you are with files and AI, how you like answers, and two starter tasks.
+6. Writes your agent: renames `agents/seat-<n>` to `agents/<your-name>`, fills in its `CLAUDE.md` (your `work/` folder and private settings come with the seat), and puts you in the Teams table. **Each file goes to GitHub as it's saved.**
+7. **Claude Code asks permission** to save one file in the `.claude` folder (it lets teammates call your agent): choose **Yes**.
+8. Reads back what your agent now knows (the company, your role, your resources) and fixes anything wrong.
+9. Does your first starter task with you, if you have the files, and offers to save it as a skill.
+10. Shows you the other commands. Tell the CFO when you're done.
+
+**What to have ready:** the names of the systems you use, where your key documents live (or copies of them), one
+example of your work done well, and one small task you do often (with its file, if you have it). The first person
+also needs the basics about the company. Never type passwords or account numbers into Claude.
 
 ### `/new-skill` (10 minutes)
 Turns something you do repeatedly into a one-word command, `/<your-name>-<task>`. Claude asks what the task is and

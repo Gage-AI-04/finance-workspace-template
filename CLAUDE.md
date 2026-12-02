@@ -55,7 +55,8 @@ finance-workspace/
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
     │                             refine-context, setup-chrome, add-env, share-file)
-    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md
+    ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
+    │                             · reference/ (company-wide documents)
     ├── agents/
     │   ├── seat-1/               CLAUDE.md · work/ · .env.example · .env.local*
     │   ├── seat-2/               same
