@@ -12,6 +12,7 @@
       "Bash(git remote get-url*)",
       "Bash(git config user.*)",
       "Bash(git --version)",
+      "Bash(bash *check-private-hub.sh*)",
       "Bash(*powershell -NoProfile -ExecutionPolicy Bypass -File *scripts/add-env.ps1*)"
     ],
     "deny": [

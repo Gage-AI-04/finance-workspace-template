@@ -68,6 +68,7 @@ If they don't have the files today, skip to 8 and leave task 1 unticked.
 - `/setup-chrome`: let Claude work in websites through your Chrome browser.
 - `/add-env`: save a login, ID or folder path to your private settings file, without opening it.
 - `/share-file`: give the team a copy of one of your files, in `shared/`.
+- `/connect-tools`: connect Claude to your systems (Drive, Outlook, accounting software), once the workspace is private.
 - "use the `<teammate>` agent to …": borrow a teammate's agent.
 - Everything you and Claude save goes to GitHub automatically. Never put passwords in a file; use `private/`.
 

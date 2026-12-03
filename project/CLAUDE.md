@@ -56,6 +56,7 @@ Any agent can be called by anyone: say "use the `<team>` agent".
 | `/refine-context <skill>` | Fixes or adds to the facts a skill relies on |
 | `/setup-chrome` | Installs and connects Claude in Chrome |
 | `/share-file` | Copies one of your files into `shared/` for the team, with you as its owner |
+| `/connect-tools` | Connects Claude to your systems (Google Drive, Outlook, accounting software…). Only after a check that the workspace is private |
 | `/add-env` | Saves a setting (ID, path, login) to your seat's private `.env.local`; secrets are typed in a hidden prompt |
 
 Every skill is a folder in `.claude/skills/` with `SKILL.md` (steps) and `context.md` (facts). Personal skills are
@@ -68,7 +69,7 @@ Modify only what your task or team file says you own. Never edit:
 - `docs/BUILD_PLAN.md` (the CFO's);
 - `docs/COMPANY.md` and `docs/reference/` (the CFO's), except the first fill during `/claim-seat`. Others suggest changes under "To confirm" in `COMPANY.md`;
 - `docs/TEAM_CONTRACT.md`, `.claude/settings.json` and `.claude/rules/` except through the orchestrator's `create-team` skill;
-- the workspace commands in `.claude/skills/` (`setup`, `claim-seat`, `new-skill`, `refine-context`, `setup-chrome`, `add-env`, `share-file`) except their `context.md`, through `/refine-context`.
+- the workspace commands in `.claude/skills/` (`setup`, `claim-seat`, `new-skill`, `refine-context`, `setup-chrome`, `add-env`, `share-file`, `connect-tools`) except their `context.md`, through `/refine-context`.
 
 <!-- file-tree:start -->
 ## Workspace file tree
@@ -83,6 +84,7 @@ finance-workspace/
 ├── .gitignore  .gitattributes
 ├── private/
 ├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+│                                 · check-private-hub.sh
 ├── .githooks/                    pre-commit · pre-push
 │
 ├── orchestrator/                 🟦 CFO opens to plan
@@ -98,7 +100,8 @@ finance-workspace/
     ├── CLAUDE.md                 ✅ only in project sessions
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
-    │                             refine-context, setup-chrome, add-env, share-file)
+    │                             refine-context, setup-chrome, add-env, share-file,
+    │                             connect-tools)
     ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
     │                             · reference/ (company-wide documents)
     ├── agents/

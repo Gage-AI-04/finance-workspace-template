@@ -207,6 +207,7 @@ finance-workspace/
 ├── .gitignore  .gitattributes
 ├── private/
 ├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+│                                 · check-private-hub.sh
 ├── .githooks/                    pre-commit · pre-push
 │
 ├── orchestrator/                 🟦 CFO opens to plan
@@ -222,7 +223,8 @@ finance-workspace/
     ├── CLAUDE.md                 ✅ only in project sessions
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
-    │                             refine-context, setup-chrome, add-env, share-file)
+    │                             refine-context, setup-chrome, add-env, share-file,
+    │                             connect-tools)
     ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
     │                             · reference/ (company-wide documents)
     ├── agents/

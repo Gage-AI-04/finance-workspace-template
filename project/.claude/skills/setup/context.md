@@ -59,6 +59,7 @@ For a copy that points at the template, at nothing, or at the wrong account. Run
 | `/refine-context <skill>` | Fixes a fact a skill got wrong, or records something that changed. |
 | `/setup-chrome` | Connects Claude to your Chrome browser so it can work in websites with you. |
 | `/share-file` | Puts a copy of one of your files in the team's `shared/` folder, with you as its owner. |
+| `/connect-tools` | Connects Claude to your systems (Google Drive, Outlook, accounting software and more), safest way first. Checks first that the workspace is private. |
 | `/add-env` | Saves a setting (company ID, folder path, login) to your private `.env.local`, without opening the file. Passwords are typed in a hidden prompt Claude never sees. |
 | `/<name>-<skill>` | Runs anyone's saved skill, for example `/dana-ap-aging`. |
 | "use the `<name>` agent to …" | Borrows a teammate's agent. |

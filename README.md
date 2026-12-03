@@ -276,7 +276,8 @@ finance-workspace/                          the whole workspace. Don't open this
 │   ├── pull-latest.sh                      downloads the team's changes when a session starts;
 │   │                                       also creates each seat's .env.local if it's missing
 │   ├── add-env.ps1                         writes settings into .env.local (what /add-env uses)
-│   └── env-guard.sh                        spots .env files so they're never uploaded
+│   ├── env-guard.sh                        spots .env files so they're never uploaded
+│   └── check-private-hub.sh                the safety check /connect-tools runs first: private repo, private files protected
 ├── private/
 │   └── README.md                           everything else in private/ stays on your computer, never uploaded
 │
@@ -348,7 +349,8 @@ finance-workspace/                          the whole workspace. Don't open this
             ├── refine-context/             /refine-context  corrects the facts a skill relies on
             ├── setup-chrome/               /setup-chrome    connects Claude to your Chrome browser
             ├── add-env/                    /add-env         saves a setting to your .env.local (preloaded in every seat)
-            └── share-file/                 /share-file      puts a copy of your file in shared/ (preloaded in every seat)
+            ├── share-file/                 /share-file      puts a copy of your file in shared/ (preloaded in every seat)
+            └── connect-tools/              /connect-tools   connects Claude to your systems, after the safety check
 ```
 
 **What the marks mean**
@@ -695,6 +697,25 @@ uploaded**. You never open it; `/add-env` adds to it:
 Claude then confirms the name is saved (it shows names, never values). Suggested names are in `.env.example` in your
 seat folder. On a second computer, add your settings again there.
 
+### `/connect-tools` (10–30 minutes, when you're ready)
+Connects Claude to the systems you use, so you download and paste less.
+
+1. **Safety check first, every time.** It checks that your copy is connected to the team's **own private** GitHub
+   repository (not the public template), that `.env.local` and `private/` can't be uploaded, and that the upload
+   blockers are on. **If any check fails, it stops and tells you how to fix it. Nothing gets connected until every
+   check passes.**
+2. **Explores.** It looks at the systems in the company profile and your agent file, asks what you'd want Claude to
+   do in each, and suggests the safest way to connect, best first:
+   - a **Claude app connector**: you sign in with your browser, no keys (Google Drive, Gmail, Calendar, Microsoft 365, Slack and others);
+   - an **official MCP server** from the system's maker: an add-on for one system, added on your computer only;
+   - an **API key**: saved with the hidden prompt into your `.env.local`;
+   - **Claude in Chrome**, for websites with none of these, like a bank portal;
+   - or **none**: keep downloading exports by hand, which is fine.
+3. **Sets up the ones you choose.** Read-only wherever possible. You sign in and type keys yourself; Claude never
+   sees them. Anything that costs money, needs an admin, or touches payroll or payments needs the CFO's OK.
+4. **Checks each one** with a harmless read (list a folder, read a report). Never pays, sends or deletes as a test.
+5. **Writes down what's connected** in your agent file (names only, never keys).
+
 ### Every day
 - Open the `project` folder: click it in the desktop app's Code tab (Option A), or run `.\project\start.ps1` (Option B). Claude pulls the team's latest from GitHub.
 - Work in plain language. Every change you and Claude make is pushed to GitHub automatically, and Claude tells you when your files are up.
@@ -728,6 +749,7 @@ The CFO opens the `orchestrator` folder in the desktop app, or runs `.\orchestra
 | `/refine-context <skill>` | Claude | Fixes or adds to the facts a skill relies on |
 | `/setup-chrome` | Claude | Connects Claude to Chrome |
 | `/share-file` | Claude | Puts a copy of one of your files in `shared/` for the team |
+| `/connect-tools` | Claude | Connects Claude to your systems, after checking the workspace is private |
 | `/add-env` | Claude | Saves a setting to your private `.env.local` without opening it |
 | `.\scripts\add-env.ps1 -Seat <you> -Name <NAME>` | PowerShell | Saves a password or key, hidden as you type |
 | `/<name>-<skill>` | Claude | Runs anyone's saved skill |
@@ -763,6 +785,7 @@ skill gets something wrong you almost never change the steps: run `/refine-conte
 | "push failed" | Usually no internet or GitHub sign-in expired. Your changes are saved; they upload with the next change. If it repeats, run `/setup`. |
 | "Could not pull the latest files" at start | Run `/setup`; it shows what's wrong. Don't edit files until it's fixed. |
 | A teammate's agent or skill isn't there | They may not have finished, or your copy is behind. Start a new session (that pulls the latest), or run `/setup`. |
+| `/connect-tools` says GATE FAILED | Follow the fix on each FAIL line. Most often: your copy is still connected to the template (README section 2, "Point a copy at the new private repo"), or the repo is public (GitHub → Settings → Change visibility → Private). Then run it again. |
 | `/add-env` says "No seat folder" | Claim your seat first with `/claim-seat`, then use your agent's name (for example `-Seat dana`). |
 | `/setup-chrome` can't connect | Check the plan requirement above, that you signed in to Claude Code with `/login`, and run `/chrome` to reconnect. |
 

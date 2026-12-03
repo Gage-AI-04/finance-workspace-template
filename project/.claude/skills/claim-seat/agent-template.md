@@ -90,6 +90,12 @@ computer only, never uploaded. Add with `/add-env`;
 never edit by hand. Read a value only when a task needs it, and never show it in chat, reports or uploaded files.
 - <`NAME`: what it is for. Names only, never values.>
 
+## Connections
+Systems this agent can reach directly, set up with `/connect-tools`. Names only, never keys: keys live in
+`.env.local` or this computer's Claude settings.
+| System | Route (connector / MCP / API key / Chrome) | What it is for | Access | Since |
+| --- | --- | --- | --- | --- |
+
 ## Starter tasks
 - [ ] <Task 1: done together during /claim-seat>
 - [ ] <Task 2: next one to try, then save it with /new-skill>
@@ -110,6 +116,7 @@ finance-workspace/
 ├── .gitignore  .gitattributes
 ├── private/
 ├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+│                                 · check-private-hub.sh
 ├── .githooks/                    pre-commit · pre-push
 │
 ├── orchestrator/                 🟦 CFO opens to plan
@@ -125,7 +132,8 @@ finance-workspace/
     ├── CLAUDE.md                 ✅ only in project sessions
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
-    │                             refine-context, setup-chrome, add-env, share-file)
+    │                             refine-context, setup-chrome, add-env, share-file,
+    │                             connect-tools)
     ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
     │                             · reference/ (company-wide documents)
     ├── agents/

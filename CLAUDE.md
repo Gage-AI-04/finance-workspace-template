@@ -39,6 +39,7 @@ finance-workspace/
 ├── .gitignore  .gitattributes
 ├── private/
 ├── scripts/                      sync-to-github.sh · pull-latest.sh · add-env.ps1 · env-guard.sh
+│                                 · check-private-hub.sh
 ├── .githooks/                    pre-commit · pre-push
 │
 ├── orchestrator/                 🟦 CFO opens to plan
@@ -54,7 +55,8 @@ finance-workspace/
     ├── CLAUDE.md                 ✅ only in project sessions
     ├── start.ps1
     ├── .claude/                  settings.json · rules/ · skills/ (setup, claim-seat, new-skill,
-    │                             refine-context, setup-chrome, add-env, share-file)
+    │                             refine-context, setup-chrome, add-env, share-file,
+    │                             connect-tools)
     ├── docs/                     BUILD_PLAN.md · TEAM_CONTRACT.md · COMPANY.md (company profile)
     │                             · reference/ (company-wide documents)
     ├── agents/
@@ -85,6 +87,7 @@ file belongs to someone else), never just leave it in the chat.
 | What the team is delivering | `project/docs/BUILD_PLAN.md` | The CFO |
 | Decisions, approvals, open asks, task status | `orchestrator/decisions.md`, `asks.md`, `board.md` | The orchestrator |
 | Private settings (IDs, logins) | `project/agents/<name>/.env.local` (never uploaded) | That person, via `/add-env` |
+| Which systems an agent is connected to (names only) | "Connections" in `project/agents/<name>/CLAUDE.md` | That person, via `/connect-tools` |
 
 Examples: a person says "the AP cut-off is working day 2": that goes in their `CLAUDE.md` if it's about their job,
 or under "To confirm" in `COMPANY.md` if it's about the company. A skill gets a number wrong: the fix goes in its
